@@ -136,7 +136,7 @@ omarchy refresh limine
 | `starship/`     | `~/.config/starship.toml`                     |
 | `systemd/`      | `~/.config/systemd/user/`                     |
 | `wireplumber/`  | `~/.config/wireplumber/`                      |
-| `system/`       | `/boot/`, `/usr/` (copy, not Stow)            |
+| `system/`       | `/boot/`          (copy, not Stow)            |
 
 ## :framed_picture: Wallpapers
 
