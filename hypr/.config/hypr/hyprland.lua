@@ -17,6 +17,7 @@ end
 
 -- Load Omarchy defaults.
 -- Your own gestures replace Omarchy's defaults.
+---@diagnostic disable-next-line: lowercase-global
 omarchy_default_gestures = false
 
 require("default.hypr.omarchy")
