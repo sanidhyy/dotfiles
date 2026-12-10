@@ -14,8 +14,8 @@ end
 -- Or disable only bindings for Omarchy's preinstalled apps/web apps while
 -- keeping core window-manager bindings:
 -- omarchy_preinstalled_bindings = false
-
--- Load Omarchy defaults.
+--
+-- Disable Omarchy's default touchpad gestures. Add your own in hypr/input.lua.
 -- Your own gestures replace Omarchy's defaults.
 ---@diagnostic disable-next-line: lowercase-global
 omarchy_default_gestures = false
