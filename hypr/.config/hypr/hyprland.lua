@@ -16,10 +16,10 @@ end
 -- omarchy_preinstalled_bindings = false
 --
 -- Disable Omarchy's default touchpad gestures. Add your own in hypr/input.lua.
--- Your own gestures replace Omarchy's defaults.
 ---@diagnostic disable-next-line: lowercase-global
 omarchy_default_gestures = false
 
+-- Load Omarchy defaults.
 require("default.hypr.omarchy")
 
 -- Put your personal overrides in these files. They're loaded after Omarchy's

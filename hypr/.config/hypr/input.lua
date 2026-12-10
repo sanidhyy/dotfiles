@@ -44,7 +44,7 @@ hl.config({
 
       -- Make taps only click: a tap followed by a touch-and-move no longer
       -- starts a drag or a text selection.
-      tap_and_drag = false,
+      -- tap_and_drag = false,
     },
   },
 })
