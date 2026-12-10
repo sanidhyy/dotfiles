@@ -11,11 +11,9 @@ stow \
   gamemode \
   gtk \
   hypr \
-  imv \
   lazygit \
   local \
   mise \
-  mpv \
   nvim \
   omarchy \
   starship \

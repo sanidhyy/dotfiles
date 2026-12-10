@@ -15,7 +15,6 @@ My Personal dotfiles and configuration scripts based on [Catppuccin Mocha](https
 - :stopwatch: **Systemd** user service for automatically setting random **wallpaper**.
 - :art: **GTK** 3.0 and 4.0 styles for Catppuccin Mocha.
 - :lock: **Limine** boot style configurations.
-- :film_projector: **imv** image viewer and **mpv** player configs.
 - :globe_with_meridians: **Brave Origin** flags plus **Lazygit** configs.
 - :joystick: **Gamemode** and Steam Big Picture helpers, plus **WirePlumber** device rules.
 - :wrench: **Fastfetch**, **mise**, and NVIDIA shader-cache environment settings.
@@ -126,11 +125,9 @@ omarchy refresh limine
 | `gamemode/`     | `~/.config/gamemode.ini`                      |
 | `gtk/`          | `~/.config/gtk-3.0/` and `~/.config/gtk-4.0/` |
 | `hypr/`         | `~/.config/hypr/`                             |
-| `imv/`          | `~/.config/imv/`                              |
 | `lazygit/`      | `~/.config/lazygit/`                          |
 | `local/`        | `~/.local/`                                   |
 | `mise/`         | `~/.config/mise/`                             |
-| `mpv/`          | `~/.config/mpv/`                              |
 | `nvim/`         | `~/.config/nvim/`                             |
 | `omarchy/`      | `~/.config/omarchy/`                          |
 | `starship/`     | `~/.config/starship.toml`                     |
