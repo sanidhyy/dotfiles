@@ -7,7 +7,7 @@
 action="${1:-}"
 
 if [[ -z $action ]]; then
-  echo "Usage: omarchy-audio-output-volume <raise|lower|mute-toggle|+N|-N>"
+  echo "Usage: omarchy-audio-output-volume-boost <raise|lower|mute-toggle|+N|-N>"
   exit 1
 fi
 
