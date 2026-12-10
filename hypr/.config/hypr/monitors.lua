@@ -48,7 +48,7 @@ hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
 
 hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@180.00", position = "0x0", scale = omarchy_monitor_scale })
-hl.monitor({ output = "eDP-1", mode = "1920x1200@120.00", position = "1920x150", scale = omarchy_monitor_internal_scale })
+hl.monitor({ output = "eDP-1", mode = "1920x1200@120.00", position = "1920x190", scale = omarchy_monitor_internal_scale })
 
 -- Multi monitor workspace setup
 for _, w in ipairs({
