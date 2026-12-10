@@ -78,13 +78,6 @@
     "omarchy.lock"
   ],
   "dock": {
-    "pinned": [
-      "brave-origin",
-      "com.thisisgm.flea",
-      "foot",
-      "steam",
-      "codium"
-    ],
     "visibility": "off"
   },
   "idle": {
