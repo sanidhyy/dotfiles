@@ -80,11 +80,12 @@
   "dock": {
     "pinned": [
       "brave-origin",
-      "org.gnome.Nautilus",
+      "com.thisisgm.flea",
       "foot",
       "steam",
       "codium"
-    ]
+    ],
+    "visibility": "off"
   },
   "idle": {
     "lock": 300,
