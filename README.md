@@ -14,7 +14,7 @@ My Personal dotfiles and configuration scripts based on [Catppuccin Mocha](https
 - :rocket: Catppuccin-styled **Starship** prompt and **Bash** aliases.
 - :stopwatch: **Systemd** user service for automatically setting random **wallpaper**.
 - :art: **GTK** 3.0 and 4.0 styles for Catppuccin Mocha.
-- :lock: **Limine** boot and **SDDM** login style configurations.
+- :lock: **Limine** boot style configurations.
 - :film_projector: **imv** image viewer and **mpv** player configs.
 - :globe_with_meridians: **Brave Origin** flags plus **Lazygit** configs.
 - :joystick: **Gamemode** and Steam Big Picture helpers, plus **WirePlumber** device rules.
@@ -77,11 +77,9 @@ omarchy bar move meviusisback.hw-monitor --section centerBegin
 ```bash
 # backup old files
 sudo cp /boot/limine.conf /boot/limine.conf.bak
-sudo cp /usr/share/sddm/themes/omarchy/Main.qml /usr/share/sddm/themes/omarchy/Main.qml.bak
 
 # copy new files
 sudo cp system/boot/limine.conf /boot/limine.conf
-sudo cp system/usr/share/sddm/themes/omarchy/Main.qml /usr/share/sddm/themes/omarchy/Main.qml
 
 # regenerate limine entries
 sudo limine-update
@@ -114,7 +112,6 @@ stow -D systemd
 
 ```bash
 omarchy refresh limine
-omarchy refresh sddm
 ```
 
 ## :file_folder: Layout
