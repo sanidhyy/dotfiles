@@ -14,10 +14,7 @@ Item {
   property var publishSessionLocked: null
   property string omarchyPath: ""
 
-  readonly property string home: Quickshell.env("HOME")
-  readonly property string stateHome: home + "/.local/state"
   readonly property string userName: Quickshell.env("USER") || Quickshell.env("LOGNAME")
-  readonly property string currentBackgroundLink: stateHome + "/omarchy/current/background"
 
   property bool lockRequested: false
   property bool pendingSessionLock: false
@@ -51,15 +48,8 @@ Item {
   property string pendingPassword: ""
   property string failureMessage: ""
   property int failedAttempts: 0
-  property string backgroundPath: ""
-  property string videoPosterPath: ""
-  property int backgroundVersion: 0
-  // The wallpaper file's mtime and size. The lock caches its wallpaper by
-  // version, so a file overwritten in place must bump the version too.
-  property string backgroundSignature: ""
   property string lastEvent: "init"
   property string lastEventAt: ""
-  readonly property bool videoBackground: Util.isVideoPath(backgroundPath)
   property bool strandedLock: false
   property bool strandedLockResolved: false
   property bool displaysBlank: false
@@ -148,20 +138,6 @@ Item {
     beginLock()
   }
 
-  function refreshBackground() {
-    if (!readlinkProc.running) readlinkProc.running = true
-  }
-
-  function refreshPoster() {
-    if (!root.videoBackground) {
-      root.videoPosterPath = ""
-      return
-    }
-    if (posterProc.running) return
-    posterProc.sourcePath = root.backgroundPath
-    posterProc.running = true
-  }
-
   function refreshFingerprintStatus() {
     if (!fingerprintCheckProc.running) fingerprintCheckProc.running = true
   }
@@ -236,7 +212,6 @@ Item {
     queueSessionLock()
 
     Qt.callLater(function() {
-      root.refreshBackground()
       root.refreshFingerprintStatus()
     })
 
@@ -537,16 +512,12 @@ Item {
       LockView {
         id: lockView
         anchors.fill: parent
-        backgroundPath: root.backgroundPath
-        videoPosterPath: root.videoPosterPath
-        backgroundVersion: root.backgroundVersion
         fingerprintConfigured: root.fingerprintConfigured || root.fingerprintUnavailable
         fingerprintUnavailable: root.fingerprintUnavailable
         authenticatingPassword: root.authenticatingPassword
         failureMessage: root.failureMessage
         failedAttempts: root.failedAttempts
         inputEnabled: root.lockRequested
-        loadBackground: root.locked
         passwordText: root.enteredPassword
         displaysBlank: root.displaysBlank
         onPasswordTextEdited: function(password) { root.enteredPassword = password }
@@ -576,16 +547,12 @@ Item {
 
     LockView {
       anchors.fill: parent
-      backgroundPath: root.backgroundPath
-      videoPosterPath: root.videoPosterPath
-      backgroundVersion: root.backgroundVersion
       fingerprintConfigured: root.fingerprintConfigured || root.fingerprintUnavailable
       fingerprintUnavailable: root.fingerprintUnavailable
       authenticatingPassword: false
       failureMessage: ""
       failedAttempts: 0
       inputEnabled: false
-      loadBackground: root.previewVisible
       passwordText: ""
     }
 
@@ -643,32 +610,6 @@ Item {
     }
   }
 
-  // The lock only starts decoding its wallpaper once locked, and a machine
-  // suspending right after locking froze that decode partway: waking showed
-  // the password field on a bare background, then the wallpaper popped in.
-  // Keep each screen's lock wallpaper decoded in the image cache ahead of
-  // time, as the lock view requests it (same URL, the screen's logical size,
-  // PreserveAspectCrop), so the lock draws it on its first frame.
-  readonly property string lockWallpaperPath: videoBackground ? videoPosterPath : backgroundPath
-  readonly property string lockWallpaperUrl: lockWallpaperPath && !Util.isVideoPath(lockWallpaperPath)
-    ? Util.fileUrl(lockWallpaperPath) + (backgroundVersion ? "?v=" + backgroundVersion : "")
-    : ""
-
-  Variants {
-    model: Quickshell.screens
-
-    Image {
-      required property var modelData
-      visible: false
-      source: root.lockWallpaperUrl
-      sourceSize.width: modelData.width
-      sourceSize.height: modelData.height
-      fillMode: Image.PreserveAspectCrop
-      asynchronous: true
-      cache: true
-    }
-  }
-
   Timer {
     id: fingerprintRetryTimer
     interval: FingerprintModel.MATCH_RETRY_MS
@@ -722,43 +663,6 @@ Item {
     interval: FingerprintModel.REACH_TIMEOUT_MS
     repeat: false
     onTriggered: root.timeoutFingerprintReach()
-  }
-
-  Process {
-    id: readlinkProc
-    command: ["bash", "-c", "path=$(readlink -f -- \"$1\") && printf '%s\\n%s\\n' \"$path\" \"$(stat -Lc %Y:%s -- \"$path\" 2>/dev/null)\"", "_", root.currentBackgroundLink]
-    stdout: StdioCollector {
-      waitForEnd: true
-      onStreamFinished: {
-        var lines = String(text || "").split("\n")
-        var next = String(lines[0] || "").trim()
-        var signature = String(lines[1] || "").trim()
-        if (next !== root.backgroundPath) {
-          root.videoPosterPath = ""
-          root.backgroundPath = next
-          root.backgroundSignature = signature
-          root.backgroundVersion += 1
-        } else if (signature !== root.backgroundSignature) {
-          root.backgroundSignature = signature
-          root.backgroundVersion += 1
-        }
-        root.refreshPoster()
-      }
-    }
-  }
-
-  Process {
-    id: posterProc
-    property string sourcePath: ""
-    command: ["bash", Quickshell.env("OMARCHY_PATH") + "/shell/plugins/lock/poster.sh", sourcePath]
-    stdout: StdioCollector { id: posterOutput; waitForEnd: true }
-    onExited: function(exitCode) {
-      if (sourcePath !== root.backgroundPath) {
-        root.refreshPoster()
-      } else {
-        root.videoPosterPath = exitCode === 0 ? String(posterOutput.text || "").trim() : ""
-      }
-    }
   }
 
   // Keep fprintd errors distinguishable from an explicit empty enrollment.
@@ -921,7 +825,6 @@ Item {
 
   Component.onCompleted: {
     knownScreenCount = realScreenCount()
-    refreshBackground()
     refreshFingerprintStatus()
     checkStrandedLock()
   }
@@ -970,7 +873,6 @@ Item {
     }
 
     function preview(): string {
-      root.refreshBackground()
       root.refreshFingerprintStatus()
       root.previewVisible = true
       return "ok"

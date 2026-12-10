@@ -579,6 +579,7 @@ Panel {
     }
   }
 
+
   function friendlyDeviceLabel(text) {
     return Model.friendlyDeviceLabel(text)
   }

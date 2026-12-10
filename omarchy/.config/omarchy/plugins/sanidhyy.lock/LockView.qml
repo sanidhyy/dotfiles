@@ -7,16 +7,12 @@ import qs.Commons as Commons
 Item {
   id: root
 
-  property string backgroundPath: ""
-  property string videoPosterPath: ""
-  property int backgroundVersion: 0
   property bool fingerprintConfigured: false
   property bool fingerprintUnavailable: false
   property bool authenticatingPassword: false
   property string failureMessage: ""
   property int failedAttempts: 0
   property bool inputEnabled: true
-  property bool loadBackground: true
   property string passwordText: ""
   property bool syncingPasswordText: false
   property bool displaysBlank: false
@@ -40,14 +36,6 @@ Item {
   signal passwordTextEdited(string password)
   signal clearFailureRequested()
   signal wakeRequested()
-
-  // Cache-busts a local image by appending `?v=`. Unused by this TTY view,
-  // but kept so the service contract for backgrounds stays intact.
-  function fileUrl(path) {
-    if (!path) return ""
-    var encoded = String(path).split("/").map(encodeURIComponent).join("/")
-    return "file://" + encoded + "?v=" + backgroundVersion
-  }
 
   function forcePasswordFocus() {
     if (inputEnabled) passwordInput.forceActiveFocus()
