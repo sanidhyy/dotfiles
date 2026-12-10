@@ -22,5 +22,9 @@ Thumbs.db
 .cache/
 *.log
 
+# local backups
+*.bak
+*.bak.*
+
 # agent
 .AGENT

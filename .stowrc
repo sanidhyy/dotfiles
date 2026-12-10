@@ -1,3 +1,4 @@
 --target=$HOME
+--ignore='\.bak(\.[^/]*)?'
 --no-folding
 --verbose
