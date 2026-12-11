@@ -68,5 +68,8 @@ for _, w in ipairs({
     monitor = w.monitor,
     persistent = true,
     default = w.default,
+
+    -- reduce outer windows gap
+    gaps_out = 4,
   })
 end

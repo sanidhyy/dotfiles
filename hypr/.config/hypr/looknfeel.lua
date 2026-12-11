@@ -22,8 +22,8 @@ hl.config({
     -- gaps_out = 0,
     -- border_size = 0,
 
-    -- reduce outer windows gap
-    gaps_out = 4,
+    -- outer windows gap
+    gaps_out = 8,
 
     -- Change to niri-like side-scrolling layout.
     -- layout = "scrolling",
