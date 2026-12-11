@@ -45,6 +45,7 @@ Item {
   property int knownScreenCount: 0
   property bool previewVisible: false
   property string enteredPassword: ""
+  property bool passwordRevealed: false
   property string pendingPassword: ""
   property string failureMessage: ""
   property int failedAttempts: 0
@@ -176,6 +177,7 @@ Item {
   }
 
   function resetAuthenticationState() {
+    passwordRevealed = false
     enteredPassword = ""
     pendingPassword = ""
     failureMessage = ""
@@ -519,8 +521,10 @@ Item {
         failedAttempts: root.failedAttempts
         inputEnabled: root.lockRequested
         passwordText: root.enteredPassword
+        passwordRevealed: root.passwordRevealed
         displaysBlank: root.displaysBlank
         onPasswordTextEdited: function(password) { root.enteredPassword = password }
+        onPasswordRevealRequested: function(revealed) { root.passwordRevealed = revealed }
         onSubmitPassword: function(password) { root.submitPassword(password) }
         onClearFailureRequested: root.failureMessage = ""
         onWakeRequested: {
@@ -797,7 +801,18 @@ Item {
     }
   }
 
+  Timer {
+    id: hidePasswordTimer
+    interval: 15000
+    running: root.passwordRevealed
+    onTriggered: root.passwordRevealed = false
+  }
+
+  onEnteredPasswordChanged: if (passwordRevealed) hidePasswordTimer.restart()
+  onDisplaysBlankChanged: if (displaysBlank) passwordRevealed = false
+
   onAuthenticatingPasswordChanged: {
+    if (authenticatingPassword) passwordRevealed = false
     if (!lockRequested) return
     if (authenticatingPassword) idleBlankTimer.stop()
     else armBlankTimer()

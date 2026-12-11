@@ -16,6 +16,7 @@ Item {
   property string passwordText: ""
   property bool syncingPasswordText: false
   property bool displaysBlank: false
+  property bool passwordRevealed: false
   property string kernel: ""
   property string hostName: Quickshell.env("HOSTNAME") || Quickshell.env("HOST") || "omarchy"
 
@@ -34,6 +35,7 @@ Item {
 
   signal submitPassword(string password)
   signal passwordTextEdited(string password)
+  signal passwordRevealRequested(bool revealed)
   signal clearFailureRequested()
   signal wakeRequested()
 
@@ -72,6 +74,7 @@ Item {
   Window.onActiveFocusItemChanged: Qt.callLater(restorePasswordFocus)
 
   onPasswordTextChanged: syncPasswordText()
+
   onInputEnabledChanged: {
     if (inputEnabled) Qt.callLater(forcePasswordFocus)
   }
@@ -150,7 +153,9 @@ Item {
       Line { text: root.hostName + " login: " + root.userName }
       Row {
         Line { text: "Password: " }
-        Line { text: "●".repeat(root.passwordText.length) }
+        Line {
+          text: root.passwordRevealed ? root.passwordText : "●".repeat(root.passwordText.length)
+        }
       }
     }
 
@@ -186,6 +191,30 @@ Item {
       }
     }
 
+    Row {
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      anchors.rightMargin: Math.round(root.u * 5)
+      anchors.bottomMargin: Math.round(root.u * 5)
+      spacing: Math.round(root.hintFontSize * 0.6)
+
+      Text {
+        text: "[Tab]"
+        color: root.ink
+        font.family: Style.font.family
+        font.pixelSize: root.hintFontSize
+        verticalAlignment: Text.AlignVCenter
+      }
+
+      Text {
+        text: root.passwordRevealed ? "Hide password" : "Show password"
+        color: root.dim
+        font.family: Style.font.family
+        font.pixelSize: root.hintFontSize
+        verticalAlignment: Text.AlignVCenter
+      }
+    }
+
     TextInput {
       id: passwordInput
       x: Math.round(root.u * 5)
@@ -208,9 +237,7 @@ Item {
       cursorVisible: false
       cursorDelegate: Item {}
 
-      onActiveFocusChanged: {
-        Qt.callLater(root.restorePasswordFocus)
-      }
+      onActiveFocusChanged: Qt.callLater(root.restorePasswordFocus)
 
       onTextChanged: {
         if (!root.syncingPasswordText) root.passwordTextEdited(text)
@@ -229,7 +256,15 @@ Item {
           event.accepted = true
           return
         }
+
+        if (event.key === Qt.Key_Tab && event.modifiers === Qt.NoModifier) {
+          root.passwordRevealRequested(!root.passwordRevealed)
+          event.accepted = true
+          return
+        }
+
         if (event.key === Qt.Key_Escape || (event.modifiers & Qt.ControlModifier && event.key === Qt.Key_U)) {
+          passwordRevealRequested(false)
           root.passwordTextEdited("")
           event.accepted = true
         }
