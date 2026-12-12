@@ -14,7 +14,7 @@ My Personal dotfiles and configuration scripts based on [Catppuccin Mocha](https
 - :rocket: Catppuccin-styled **Starship** prompt and **Bash** aliases.
 - :stopwatch: **Systemd** user service for automatically setting random **wallpaper**.
 - :art: **GTK** 3.0 and 4.0 styles for Catppuccin Mocha.
-- :lock: **Limine** boot and **Splash** screen style configurations.
+- :lock: Custom **Splash** styling for unlock screen.
 - :globe_with_meridians: **Brave Origin** flags plus **Lazygit** configs.
 - :joystick: **Gamemode** and Steam Big Picture helpers, plus **WirePlumber** device rules.
 - :wrench: **Fastfetch**, **mise**, and NVIDIA shader-cache environment settings.
@@ -75,16 +75,13 @@ omarchy bar move meviusisback.hw-monitor --section centerBegin
 
 ```bash
 # backup old files
-sudo cp /boot/limine.conf /boot/limine.conf.bak
 sudo cp /usr/share/omarchy/default/splash/ui/Splash.qml /usr/share/omarchy/default/splash/ui/Splash.qml.bak
 
 # copy new files
-sudo cp system/boot/limine.conf /boot/limine.conf
 sudo cp system/usr/share/omarchy/default/splash/ui/Splash.qml /usr/share/omarchy/default/splash/ui/Splash.qml
 
-# regenerate luks screen and limine entries
+# regenerate luks splash screen
 sudo omarchy boot rebuild
-sudo limine-snapper-sync
 ```
 
 **Update or remove**
@@ -112,12 +109,9 @@ stow -D systemd
 **Restore System files**
 
 ```bash
-# restore limine config
-omarchy refresh limine
-
 # restore splash config
 sudo cp /usr/share/omarchy/default/splash/ui/Splash.qml.bak /usr/share/omarchy/default/splash/ui/Splash.qml
-sudo omarchy update boot splash
+sudo omarchy boot rebuild
 ```
 
 ## :file_folder: Layout
@@ -140,7 +134,7 @@ sudo omarchy update boot splash
 | `starship/`     | `~/.config/starship.toml`                     |
 | `systemd/`      | `~/.config/systemd/user/`                     |
 | `wireplumber/`  | `~/.config/wireplumber/`                      |
-| `system/`       | `/boot/`, `/usr/` (copy, not Stow)            |
+| `system/`       | `/usr/` (copy, not Stow)                      |
 
 ## :framed_picture: Wallpapers
 

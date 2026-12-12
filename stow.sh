@@ -37,16 +37,13 @@ echo
 echo "System files are not stowed. Copy them manually (do not symlink):"
 echo
 echo "  # backup old files"
-echo "  sudo cp /boot/limine.conf /boot/limine.conf.bak"
 echo "  sudo cp /usr/share/omarchy/default/splash/ui/Splash.qml /usr/share/omarchy/default/splash/ui/Splash.qml.bak"
 echo
 echo "  # copy new files"
-echo "  sudo cp system/boot/limine.conf /boot/limine.conf"
 echo "  sudo cp system/usr/share/omarchy/default/splash/ui/Splash.qml /usr/share/omarchy/default/splash/ui/Splash.qml"
 echo
-echo "  # regenerate luks screen and limine entries"
+echo "  # regenerate luks splash screen"
 echo "  sudo omarchy boot rebuild"
-echo "  sudo limine-snapper-sync"
 echo
 echo
 echo "Read more at: https://github.com/sanidhyy/dotfiles#package-using-stow"
