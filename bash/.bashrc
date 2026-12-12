@@ -21,7 +21,10 @@ alias cl='clear'
 alias a='codex resume'
 
 # disable vercel-cli update notification
-NO_UPDATE_NOTIFIER=1
+export NO_UPDATE_NOTIFIER=1
+
+# disable telemetry
+export DO_NOT_TRACK=1
 
 # react dev server default editor
 export REACT_EDITOR=cursor
